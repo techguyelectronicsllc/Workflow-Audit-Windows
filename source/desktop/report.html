@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow Audit • Custom AI Solutions</title>
+<style>
+:root{--ink:#14293c;--sub:#516677;--bg:#f3f5f7;--paper:#fff;--line:#dce3e8;--brand:#f37c38;--teal:#087867;--navy:#142b40;--tint:#e6f4f0;--soft:#ecf0f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:1px solid #cdd7df;background:white;min-height:40px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;border-radius:8px;white-space:nowrap}
+button:hover{background:#eef3f6}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.primary:hover{background:#29465e}
+button.orange{background:#ff954e;color:#1b2631;border-color:#ff954e}button.orange:hover{background:#ffaa75}
+button.text{border:0;background:transparent;padding:0 5px;color:var(--teal)}button.text:hover{text-decoration:underline}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #da6221;outline-offset:3px}button:disabled{opacity:.4;cursor:default}
+svg.ico{height:17px;width:17px;vertical-align:middle;flex:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,39px);line-height:1.2;letter-spacing:-1.4px}h2{font-size:20px;letter-spacing:-.5px;line-height:1.25}h3{font-size:17px;line-height:1.35}small,.sm{font-size:13px;color:var(--sub)}.sub{color:var(--sub)}b,strong{font-weight:650}
+.wrap{width:min(1140px,93%);margin:auto}.topbar{background:#102638;color:white}.topbar .wrap,.row,.actions,.brand,.toptools,.panelHead{display:flex;align-items:center;gap:12px}.topbar .wrap,.row,.panelHead{justify-content:space-between}
+.topbar .wrap{min-height:70px}.brand{font-size:18px;font-weight:650;letter-spacing:-.45px;white-space:nowrap}.brand em{color:#ff9456;font-style:normal}.brand svg{width:33px;height:33px}.toptools{font-size:13px;color:#c4d5df;gap:20px}.toptools button{border-color:#4a6274;background:transparent;color:white;min-height:34px;font-size:13px;padding:0 12px}
+.toptools button:hover{background:#28465b}.privacy{display:inline-flex;align-items:center;gap:7px}.actions{flex-wrap:wrap;gap:9px}main{padding-bottom:20px}
+.tag,.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px}.tag{display:inline-flex;border-radius:5px;background:var(--tint);color:#086c5d;letter-spacing:.8px;padding:4px 9px}.demo{background:#ffead9;color:#943908}.eyebrow{color:var(--sub)}.title{margin:29px 0 22px;gap:15px;flex-wrap:wrap}.title h1{margin:7px 0}.title p{overflow-wrap:anywhere}.title>div{max-width:100%}
+.card,.metrics,dialog{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 6px #0a1c281f,0 1px 1px #0a1c2805}.card,.metrics{box-shadow:0 2px 4px #15253605}
+.card{padding:24px;min-width:0}.mt{margin-top:18px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}.metric{padding:0 24px}.metric+.metric{border-left:1px solid var(--line)}.metric strong{display:block;font-weight:650;font-size:clamp(25px,2.6vw,34px);letter-spacing:-1.15px;line-height:1.25;margin:5px 0 2px}.metric:nth-child(n+3) strong{color:var(--teal)}.metric .sm{font-size:12px}.split{display:grid;grid-template-columns:1.36fr 1fr;gap:18px}
+.hero{background:#142e43;color:white;border:0;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:26px}.hero .eyebrow{color:#ff9d63}.hero .sub,.hero .sm{color:#c5d3de}.hero h2{font-size:25px;letter-spacing:-.6px;margin:13px 0 9px}.hero p{line-height:1.55}.hero a{color:#f8ad7a;text-decoration:none;font-weight:600}.hero .evidence{margin:17px 0;padding-top:16px;border-top:1px solid #ffffff36}.hero .herofoot{margin-top:auto;gap:12px;flex-wrap:wrap}.herofoot strong{color:#ffba83;font-size:16px}
+.bars{display:grid;gap:13px;margin-top:21px}.bar{display:grid;grid-template-columns:105px 1fr 80px;align-items:center;gap:12px;font-size:14px}.bar b{text-align:right;font-size:13px}.track,.seg{height:12px;border-radius:4px;overflow:hidden;background:#eef2f5}.track span,.seg span{display:block;height:100%;border-radius:4px}.bar span{overflow-wrap:anywhere}
+.seg{display:flex;gap:2px;height:18px;margin:18px 0 13px}.seg span{border-radius:2px}.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13px}.legend i,.dot{width:10px;height:10px;background:var(--teal);display:inline-block;border-radius:3px;margin-right:7px}.note{margin-top:15px;font-size:13px;color:var(--sub)}
+.panelHead{flex-wrap:wrap;margin-bottom:3px}.panelHead p{margin-top:4px}.stack{display:grid;gap:12px}.scope{border-radius:9px;background:#f0f4f7;padding:13px 17px;font-size:14px}.observation{border:1px solid var(--line);border-radius:10px}.observation summary{list-style:none;display:grid;grid-template-columns:1fr 1.6fr minmax(100px,auto) 22px;align-items:center;gap:15px;padding:15px 17px}
+summary::-webkit-details-marker{display:none}.observation summary:hover{background:#f8fafb}.observation .sm{display:block;margin-top:3px}.observation summary>span:nth-child(3){text-align:right;color:var(--teal);font-weight:650}.observation[open] summary{background:#f5f8fb}.observation[open] svg{transform:rotate(180deg)}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:19px;font-size:14px}.detailgrid p{margin-bottom:8px}.detailgrid ol{padding-left:19px;margin:7px 0}.detailgrid li+li{margin-top:5px}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}input,select,textarea{border:1px solid #c2cfd9;border-radius:7px;padding:9px 11px;width:100%;min-width:0;background:white;font-size:14px;font-weight:400}input:disabled{background:#ecf1f4;color:#415767}input:invalid{border-color:#bd4920}
+.formgrid{display:grid;gap:16px;grid-template-columns:1.5fr 1fr 1fr 1fr}.editrow{display:grid;grid-template-columns:1.1fr .76fr .73fr 1.37fr .84fr 35px;align-items:end;gap:11px;padding:14px 0;border-bottom:1px solid var(--line)}.editrow select{padding-left:7px}.mini{min-height:39px;padding:0 8px}
+.editrow .measure{min-height:39px;display:flex;align-items:center;padding:0 7px;background:#edf3f5;border-radius:6px;font-size:14px;font-weight:500}.warning{color:#92370f;background:#fff2e6;padding:12px 16px;border-radius:9px;font-size:14px;margin-top:12px}.valid{color:#18675a;background:#eaf6f4}
+.callout{background:#e5f2f0;color:#174c48;font-size:14px;padding:15px 18px;border-radius:10px}.extras{padding:19px 0;flex-wrap:wrap}.bottom{padding:0 0 25px;color:var(--sub);font-size:12px}.bottom .row{align-items:flex-start;flex-wrap:wrap}.muted{color:var(--sub)}.space{margin-top:9px}a{color:var(--teal)}
+dialog{width:min(620px,95vw);max-height:90vh;color:var(--ink);padding:25px}dialog::backdrop{background:#0a162b88;backdrop-filter:blur(3px)}dialog textarea{height:265px;line-height:1.45;resize:vertical}dialog p{margin:10px 0;font-size:14px}dialog li{margin-bottom:9px}dialog ol{padding-left:21px}dialog .row{flex-wrap:wrap}
+#flash{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);padding:13px 20px;color:white;border-radius:9px;font-size:14px;max-width:95vw;width:max-content;z-index:8}#printOnly,[hidden]{display:none!important}
+@media(max-width:960px){.metric{padding:0 14px}.split{grid-template-columns:1fr 1fr}.card{padding:19px}.editrow{grid-template-columns:1fr 1fr 1fr}.editrow button{width:45px}.formgrid{grid-template-columns:1fr 1fr}.privacy{display:none}.bar{grid-template-columns:86px 1fr 68px;gap:6px}.bar span{font-size:13px}}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr;gap:21px 0;padding:17px 0}.metric:nth-child(3){border:0}.metric .eyebrow{font-size:10px;letter-spacing:.7px}.metric .sm{font-size:11px}.split,.detailgrid{grid-template-columns:1fr}.detailgrid{gap:14px}.observation summary{grid-template-columns:1fr auto 17px;gap:7px}.observation summary>span:nth-child(2){grid-row:2;grid-column:1/4;font-size:14px}.observation summary>span:nth-child(3){grid-column:2;grid-row:1}.brand{font-size:16px;gap:7px}.brand svg{width:27px}.toptools{gap:7px}.toptools button{font-size:12px;padding:0 7px}.title{margin:21px 0 16px}.actions{gap:7px}button{padding:0 12px;font-size:13px}.card{padding:17px}.editrow{grid-template-columns:1fr 1fr}.editrow label:first-child,.editrow label:nth-child(4){grid-column:span 2}.extras{gap:12px}.formgrid label:first-child{grid-column:span 2}.bar{grid-template-columns:89px 1fr 65px}.row{flex-wrap:wrap}.metric strong{font-size:24px}.topbar .wrap{min-height:61px}}
+@media(max-width:410px){.brand{font-size:14px}.toptools button svg{display:none!important}.toptools button{min-height:33px}.wrap{width:94%}.metric{padding:0 11px}.eyebrow{font-size:10px}.tag{font-size:10px}.title .actions button{font-size:12px;padding:0 9px}}
+@page{size:letter;margin:0.54in 0.58in}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font:10pt/1.38 Arial,sans-serif;color:#172d40}body>*:not(#printOnly){display:none!important}#printOnly{display:block!important}.sheet{break-after:page}.sheet:last-child{break-after:auto}.prow{display:flex;justify-content:space-between;align-items:center;border-bottom:2pt solid var(--navy);padding:0 0 8pt;margin-bottom:14pt}.sheet h1{font-size:23pt;letter-spacing:-.5pt;margin:4pt 0}.sheet h2{font-size:13pt;margin:14pt 0 5pt}.sheet p{margin:4pt 0}.sheet .metrics{border:0;background:#eef4f6;margin:11pt 0;padding:11pt 0;box-shadow:none;border-radius:6pt;grid-template-columns:repeat(4,1fr);gap:0}.sheet .metric{padding:0 7pt}.sheet .metric strong{font-size:15pt;letter-spacing:-.3pt}.sheet .sm,.sheet small{font-size:8pt}.sheet .eyebrow{font-size:7pt;letter-spacing:.8pt}.sheet table{border-collapse:collapse;width:100%;font-size:9.3pt}.sheet th,.sheet td{border-bottom:1px solid var(--line);padding:5pt 3pt;text-align:right}.sheet td:first-child,.sheet th:first-child,.sheet td:nth-child(2),.sheet th:nth-child(2){text-align:left}.sheet .scope{font-size:9pt;padding:8pt}.sheet .case{break-inside:avoid;margin:11pt 0;padding:11pt;border:1px solid var(--line);border-radius:7pt}.sheet .case h2{margin:0 0 5pt}.sheet .case ol{margin:5pt 0;padding-left:16pt}.sheet .case p,.sheet .case ol{font-size:9.3pt}.sheet .sub{overflow-wrap:anywhere}}
+.patterns{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.trips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.trips>div{background:#f0f5f7;padding:11px 15px;border-radius:8px}.trips b{display:block;font-size:14px;margin-top:4px}.trips .eyebrow{font-size:10px;letter-spacing:.9px;color:var(--teal)}.advisor,.prow strong{overflow-wrap:anywhere}.advisor p{margin-top:6px}@media(max-width:850px){.trips{grid-template-columns:1fr}}
+@media print{.sheet .advisor{font-size:9pt}.sheet .prow strong{max-width:65%}.sheet h2{margin-top:10pt}.sheet .case{padding:10pt;margin:10pt 0}.sheet .case h2{margin-top:0}.sheet .metrics{margin:9pt 0}}
+@media(max-width:370px){.topbar .wrap{padding:12px 0;flex-wrap:wrap;gap:9px}.toptools{width:100%}.toptools button{flex:1}.metric strong{font-size:20px}.metric .eyebrow{font-size:9px}.editrow label{font-size:12px}.card{padding:14px}}
+
+.toptools button:last-child{border-color:#ffb080;color:#ffd6ba}
+.recorder{margin-top:22px;padding:18px 22px;background:white;border:1px solid #d0dae0;border-radius:14px}
+.recorder .row{flex-wrap:wrap}.recorder p{font-size:13px;color:var(--sub);margin-top:5px}
+.recordBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.recordBar b{font-size:19px;line-height:1.2}.recordBar .time{font:600 16px/1.2 Consolas,monospace;color:#374f64}
+.stop{border-color:#eccbc3;color:#ad351f;background:#fff6f3}.stop:hover{background:#fbe1db}
+#pausePanel{margin-top:13px;padding:16px;border-radius:10px;background:#f2f6f8}
+#pausePanel .actions{margin-top:12px;gap:7px}#pausePanel .actions button{min-height:34px;font-size:13px;padding:0 10px}
+#pausePanel .chosen{background:var(--teal);border-color:var(--teal);color:white}
+#pausePanel .alarm{font-size:17px;font-weight:700;color:#9e4317}
+#pausePanel input{max-width:95px;height:34px}.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.setting{font-size:15px;display:flex;gap:10px;align-items:center;font-weight:600}.setting input{width:18px;height:18px;margin:0;accent-color:var(--teal)}.setting+small{display:block;margin:5px 0 15px 28px}
+dialog{max-width:590px}
+#liveHelp{padding:35px 25px;max-width:750px;margin:38px auto;text-align:center;border:1px dashed #ced9e0;border-radius:12px}
+#liveHelp h2{margin-bottom:7px}.liveApps{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;justify-content:center}.liveApps span{font-size:13px;display:inline-block;padding:7px 11px;background:#e1e9ee;border-radius:6px}
+.hint{font-size:12px;color:#516677}.bar{grid-template-columns:120px 1fr 85px}.bar span{overflow-wrap:anywhere}
+.appTable{width:100%;border-collapse:collapse;margin-top:16px}.appTable th,.appTable td{text-align:right;border-bottom:1px solid #e2e9ed;padding:11px 13px;white-space:nowrap}
+.appTable td:first-child,.appTable th:first-child{text-align:left}.appTable th{font-weight:600;color:#41586c;font-size:13px;background:#f2f6f8}.appTable td{font-size:14px}.appTable td:nth-child(2){font-weight:650}
+.appTable .sort{padding:0;min-height:24px;font-size:13px;border:0;background:none;color:#224964}.appTable .sort:hover{text-decoration:underline}
+.appTable .dot{vertical-align:middle}.highlight{color:var(--teal)}.appTable tbody tr:hover{background:#f5fafb}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:13px 22px;margin-top:15px}.explain p{font-size:13px;color:var(--sub)}.explain b{color:var(--ink)}
+.observation summary{grid-template-columns:minmax(200px,1.2fr) 1fr auto 22px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.model{background:#eff5f7;padding:18px;border-radius:10px}.model strong{color:var(--teal)}
+#filterList{max-height:40vh;overflow-y:auto;padding:6px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.tag.alert{background:#ffecd9;color:#8f4210}.reviewState{display:flex;flex-wrap:wrap;gap:8px}.tag{align-items:center}
+@media(max-width:950px){.bar{grid-template-columns:97px 1fr 68px}.appTable td,.appTable th{padding:10px 7px}.observation summary{grid-template-columns:1fr 1fr auto 22px}}
+@media(max-width:760px){.explain{grid-template-columns:1fr}.observation summary{grid-template-columns:1fr auto 17px}.toptools{gap:8px}.toptools button{padding:0 10px}.recorder{padding:15px}.appTable th,.appTable td{padding:9px 4px}.appTable .sort{font-size:12px}.appTable td{font-size:13px}.metric strong{font-size:23px}.title{gap:13px}.topbar .wrap{flex-wrap:wrap;padding:11px 0}.bar{grid-template-columns:102px 1fr 77px}}
+@media(max-width:540px){.topbar .wrap{justify-content:space-between}.toptools button{padding:0 9px}.toptools{width:auto}.appTable{margin-top:9px}.appTable th:nth-child(4),.appTable td:nth-child(4){display:none}.appTable th:first-child,.appTable td:first-child{padding-left:0;white-space:normal;overflow-wrap:anywhere}.appTable .dot{display:none}.appTable td:first-child{width:31%}.appTable .sort,.appTable td{font-size:12px}.appTable td,.appTable th{padding:10px 3px}.appTable .sort{white-space:normal}.bar{font-size:13px}.metric strong{font-size:22px}.formgrid label:first-child{grid-column:auto}.formgrid{grid-template-columns:1fr}.toptools button{padding:0 8px}#filterList{grid-template-columns:1fr}.recorder .actions{gap:8px}}
+@media(max-width:365px){.metric strong{font-size:19px}.herofoot{gap:9px}.appTable .sort,.appTable td{font-size:11px}.bar{grid-template-columns:84px 1fr 68px}.bar b{font-size:12px}}
+@media print{.sheet .appTable td,.sheet .appTable th{display:table-cell!important;white-space:normal;font-size:9pt;padding:5pt 4pt;text-align:right}.sheet .appTable td:first-child,.sheet .appTable th:first-child{text-align:left}.sheet .appTable{margin-top:9pt}.sheet .metric strong{font-size:14pt}.sheet .metric{min-width:0}.sheet .case h2{font-size:12pt}.sheet .tag{font-size:7pt}.sheet .metrics{padding:8pt 0}.sheet .case{margin:9pt 0;padding:9pt}.sheet .case p,.sheet .case ol{font-size:9pt}.sheet .prow{font-size:9pt}.sheet .dot{display:none}}
+
+
+.costFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mobtime{display:none}.appTable th[aria-sort] .sort{color:#087867}.model .panelHead{display:flex}
+@media screen and (max-width:540px){.mobtime{display:block;font-size:10px}.costFields{grid-template-columns:1fr}.appTable td{font-size:12px}.toptools button{min-height:35px}.topbar .wrap{gap:9px}.herofoot strong{font-size:14px}}
+
+
+#pausePanel input:placeholder-shown{border-color:#c2cfd9}
+
+.toptools button:last-child{color:#fff;border-color:#4a6274}
+.chooseRoles{display:grid;grid-template-columns:minmax(200px,.48fr) 1.52fr;gap:18px;align-items:center;padding:20px 22px}
+.introChoice .eyebrow{color:var(--teal);font-size:10px}
+.introChoice h2{margin-top:3px}
+.introChoice p{margin:5px 0 0}
+.introChoice .text{min-height:28px;padding:0}
+.roleCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.roleCard{white-space:normal;display:flex;align-items:center;text-align:left;gap:14px;background:#f6f9fb;padding:18px 16px;border-radius:12px;justify-content:flex-start;border-color:#dae3e8;min-width:0}
+.roleCard .roleIcon{display:flex;align-items:center;justify-content:center;background:#ffead9;color:#9a410e;width:42px;height:42px;border-radius:11px;flex-shrink:0}
+.roleCard .roleIcon svg{width:24px;height:24px}
+.roleCard[data-act="employee"] .roleIcon{background:#def0eb;color:#087867}
+.roleCard:hover{background:#fff7ef;border-color:#de884e}
+.roleCard[data-act="employee"]:hover{background:#eef8f5;border-color:#68ae9e}
+.roleCard>svg{margin-left:auto;color:#41586c}
+.roleCard .roleText{display:grid;gap:3px;min-width:0;line-height:1.3}
+.roleCard .roleText strong{font-size:16px;letter-spacing:-.2px}.roleCard .roleText small{font-size:13px;font-weight:400}
+.durationGroup{display:grid;gap:8px;padding:17px 0 4px;border-top:1px solid var(--line);margin-top:17px}
+.timeFields,.quickTimes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.timeFields input{font-size:18px;font-weight:600;width:128px}.timeFields span{font-size:15px;color:var(--teal);font-weight:600}
+.quickTimes button{min-height:33px;font-size:13px;padding:0 13px}
+.quickTimes button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.pinFields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 7px}
+input.codeInput{font-size:21px;letter-spacing:6px;max-width:190px;font-family:Consolas,monospace;padding:9px 14px}input.codeInput:invalid{border-color:#c2cfd9}
+input.codeInput::placeholder{color:#abb7c1}
+.errorLine{color:#a12c19;font-weight:600}.errorLine:empty{display:none}
+.indication{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:#e02d3b;border:3px solid white;box-shadow:0 0 0 1px #cc2434}
+.indPause{border:0;background:transparent;border-radius:0;box-shadow:none;gap:4px}
+.indPause:before,.indPause:after{content:'';width:6px;height:20px;background:#ea9b28;border-radius:1px}
+.taskDemo{display:flex;justify-content:center;align-items:center;gap:20px;margin:24px auto 14px;background:#e1e9ee;max-width:480px;border-radius:10px;padding:11px 12px;flex-wrap:wrap}
+.taskDemo button{background:#142e43;color:white;gap:13px;padding:9px 20px;border-color:transparent}.taskDemo button:hover{background:#1c465e}
+.taskDemo .indication{box-shadow:none;width:18px;height:18px;border-width:2px}
+#demo .smallDemo{max-width:520px;margin-left:auto;padding:14px 18px}.tag.roleTag{background:#e8eef4;color:#44586c}
+.sheet .roleTag{font-size:7pt}
+#sessionTime{font-size:19px}
+@media(max-width:1050px){.chooseRoles{grid-template-columns:1fr;gap:12px}.roleCard{padding:13px}.introChoice .eyebrow{display:none}.introChoice p,.introChoice h2{display:inline-block;margin:0 9px 0 0}}
+@media(max-width:760px){.roleCard{gap:9px}.roleCard .roleText small{font-size:12px}.roleCard .roleText strong{font-size:15px}.roleCard .roleIcon{width:36px;height:36px}.roleCard .roleIcon svg{width:20px;height:20px}.chooseRoles{padding:15px}.quickTimes{gap:5px}.quickTimes button{font-size:12px;padding:0 9px}.taskDemo{gap:10px}.pinFields{gap:9px}}
+@media(max-width:620px){.roleCards{grid-template-columns:1fr;gap:8px}.roleCard{padding:12px}.roleCard>svg{width:16px}.introChoice h2{font-size:19px}.introChoice p{margin-top:3px}.roleCard .roleText{gap:2px}.recorder{margin-top:16px}#modal{padding:18px}.pinFields input{font-size:18px;letter-spacing:4px;padding:10px}.toptools{width:auto}.smallDemo .row{gap:10px}.recordBar b{font-size:16px}#sessionTime{font-size:16px}}
+
+
+@media(max-height:760px){
+ #modal[data-setup]{padding:15px 18px;scroll-padding-bottom:62px}
+ #modal[data-setup] .durationGroup{margin-top:10px;padding-top:10px}
+ #modal[data-setup] .pinFields{margin-top:10px}
+ #modal[data-setup] .scope{margin-top:10px;padding:8px 12px;font-size:13px}
+ #modal[data-setup]>.row:last-child{margin-top:8px;position:sticky;bottom:-15px;background:white;padding:9px 0 10px;margin-bottom:-9px;border-top:1px solid var(--line)}
+}
+
+.reviewActions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
+.openCopy{display:inline-flex;gap:8px;align-items:center;min-height:26px;color:var(--sub);font-size:13px;font-weight:500;cursor:pointer}
+.openCopy input{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:var(--teal);cursor:pointer}
+.openCopy:hover,.openCopy:has(input:checked){color:var(--teal)}
+@media(max-width:1100px){.reviewActions{align-items:flex-start}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M34 8H15L5 20l10 12h19" stroke="#ff904d" stroke-width="6" stroke-linejoin="round"/><path d="M17 20h16" stroke="white" stroke-width="5"/></svg><span>Custom <em>AI</em> Solutions</span></div>
+<div class="toptools"><span class="privacy" id="private"></span><button data-act="help">How it works</button></div>
+</div></header>
+<main class="wrap"><div id="demo" hidden></div><div id="stage"></div></main>
+<footer class="wrap bottom"><div class="row"><span>Custom AI Solutions &nbsp; / &nbsp; Workflow Audit &nbsp; · &nbsp; Pilot 0.3.1</span><span>Offline report &nbsp; · &nbsp; No automatic uploads &nbsp; · &nbsp; Save edits before closing</span></div></footer>
+<div id="printOnly"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div id="flash" role="status" hidden></div>
+<script type="application/json" id="audit-seed">null</script>
+<script>
+// App returns only suggest questions. This code never reads application content.
+// Keep this function self-contained so the report can also run from a local file.
+function advice(a, b) {
+  function group(value) {
+    const name = String(value || '').trim().toLowerCase();
+    if (!name) return '';
+    if (/quickbooks|accounting/.test(name)) return 'billing';
+    if (/excel|spreadsheet/.test(name)) return 'sheet';
+    if (/outlook|thunderbird|e-?mail/.test(name)) return 'mail';
+    if (/acrobat|pdf|foxit/.test(name)) return 'pdf';
+    if (/chrome|edge|firefox|browser|opera|brave|vivaldi/.test(name)) return 'web';
+    if (/teams|slack/.test(name)) return 'chat';
+    if (/word|powerpoint/.test(name)) return 'document';
+    if (/explorer|files/.test(name)) return 'folder';
+    return 'other';
+  }
+
+  // The order of the return never establishes which app supplied information.
+  const key = [group(a), group(b)].filter(Boolean).sort().join('/');
+  function idea(title, question, action, test, safeguard, ...steps) {
+    return {title, question, action, test, safeguard, steps};
+  }
+
+  switch (key) {
+    case 'mail/sheet':
+      return idea(
+        'Try a standard service request',
+        'Do emailed requests need another call before a job can go on the schedule?',
+        'Try a short request template with the site, issue and preferred visit time.',
+        'Compare follow-up calls and booking time on ten similar requests before and after.',
+        'Keep an urgent service option for customers who cannot fill in every field.',
+        'Check which details dispatch needs.',
+        'Try the template on routine requests.',
+        'Confirm details before booking.'
+      );
+    case 'sheet/web':
+      return idea(
+        'Test a reusable parts list',
+        'Does quoting a job involve looking up the same parts on a supplier site?',
+        'Try a short list of approved part numbers with links to current supplier listings.',
+        'Time five comparable quotes each way and count part or price corrections.',
+        'Verify current price, availability and model compatibility for each quote.',
+        'Choose one common installation.',
+        'List its usual parts and supplier links.',
+        'Check each item against the current job.'
+      );
+    case 'billing/sheet':
+      return idea(
+        'Check for duplicate entry',
+        'Does someone type labor or parts into both a worksheet and an invoice?',
+        'If so, test preparing one draft invoice from approved work order lines.',
+        'Compare preparation time and corrections on five invoices each way.',
+        'Keep invoices in draft until someone checks the account, quantities and total.',
+        'Match the job number to the account.',
+        'Reuse approved lines in a test draft.',
+        'Check for duplicate lines and invoices.'
+      );
+    case 'billing/mail':
+      return idea(
+        'Try a billing reply template',
+        'Do customers often email for an invoice copy or payment status?',
+        'Try a reusable reply with spaces for the invoice number and verified status.',
+        'Compare time per reply and repeat inquiries on ten similar requests each way.',
+        'Verify the recipient and payment status before sending any billing details.',
+        'Identify one common billing question.',
+        'Check the current invoice record.',
+        'Review the completed draft before sending.'
+      );
+    case 'mail/pdf':
+      return idea(
+        'Check how attachments are handled',
+        'Do estimates or signed work orders arrive as attachments that need filing?',
+        'Try one naming rule using the job number, document type and revision.',
+        'Time ten comparable lookups before and after and count outdated files opened.',
+        'Keep original signed documents intact and restrict access to the job team.',
+        'Match the attachment to an existing job.',
+        'File the approved copy in the job folder.',
+        'Check that the current version is clear.'
+      );
+    case 'billing/pdf':
+      return idea(
+        'Try a billing checklist',
+        'Are signed work orders checked against draft invoices?',
+        'If so, put the fields to compare in the order they appear on the work order.',
+        'Compare review time and corrections on five similar invoices each way.',
+        'Keep the required sign-off and flag conflicting figures for review.',
+        'Match job and account numbers.',
+        'Compare approved labor and materials.',
+        'Resolve differences before release.'
+      );
+    case 'billing/web':
+      return idea(
+        'Check the path from job to invoice',
+        'Does billing depend on a completed job in a separate web app?',
+        'Test a ready-for-billing checklist that follows the job number across both systems.',
+        'Compare missing details and time to draft on ten jobs before and after.',
+        'Verify approval and check for an existing invoice before billing.',
+        'Choose one completed service call.',
+        'List the details needed to bill it.',
+        'Check those details when the job closes.'
+      );
+    case 'chat/mail':
+    case 'chat/web':
+    case 'chat/sheet':
+    case 'billing/chat':
+      return idea(
+        'Test a clearer handoff',
+        'Do office staff and technicians use messages to confirm who acts next?',
+        'Try a handoff with a job number, next action, owner and due time.',
+        'Count missed handoffs and time to acceptance across two similar weeks.',
+        'Keep the current escalation route for urgent calls.',
+        'Choose one repeat handoff.',
+        'Name the next owner and deadline.',
+        'Confirm acceptance or follow up.'
+      );
+    case 'document/mail':
+    case 'document/sheet':
+    case 'document/web':
+    case 'document/pdf':
+      return idea(
+        'Try one approved estimate template',
+        'Do similar installations use the same scope or warranty wording?',
+        'Test a reusable scope for one common job type with editable equipment and labor fields.',
+        'Compare drafting time and revisions on five similar proposals each way.',
+        'Check prices, model numbers, exclusions and terms before release.',
+        'Choose a common job type.',
+        'Separate fixed wording from job details.',
+        'Review a draft against the site notes.'
+      );
+    case 'folder/mail':
+    case 'folder/pdf':
+    case 'document/folder':
+    case 'folder/web':
+    case 'folder/sheet':
+      return idea(
+        'Try one home for job documents',
+        'Does finding the current drawing, photo or estimate take several attempts?',
+        'Test a consistent job folder with a clearly marked current revision.',
+        'Compare lookup time and wrong versions opened on ten similar jobs each way.',
+        'Preserve required originals and existing access restrictions.',
+        'Identify the official job folder.',
+        'Mark the approved revision clearly.',
+        'Ask a teammate to locate it.'
+      );
+    case 'pdf/sheet':
+    case 'pdf/web':
+      return idea(
+        'Check the equipment list',
+        'Does a quote require matching model numbers from plans or specification sheets?',
+        'Try a short equipment schedule that references the approved plan revision.',
+        'Compare lookup time and model corrections across five similar quotes each way.',
+        'Recheck any substitutions against current plans and equipment requirements.',
+        'Identify the approved revision.',
+        'Match each item to its room or zone.',
+        'Flag missing models for review.'
+      );
+    case 'mail/web':
+      return idea(
+        'Review the booking process',
+        'Are visit requests and confirmations moving between email and a web calendar?',
+        'Test a standard confirmation draft with the visit window and access instructions.',
+        'Compare preparation time and scheduling corrections across ten visits each way.',
+        'Check the recipient, site and live schedule before confirming.',
+        'Check the requested visit window.',
+        'Verify the available technician.',
+        'Review the confirmation before sending.'
+      );
+    default:
+      if (!key.includes('/')) {
+        return idea(
+          'Review one typical job',
+          'Which step, if any, would the team like to simplify?',
+          'Walk through one representative job before choosing a change.',
+          'Check whether the same issue appears on three more jobs.',
+          'Time in an app alone cannot reveal the task or its difficulty.',
+          'Pick a typical job.',
+          'Ask what the work should produce.',
+          'Verify any obstacle on similar work.'
+        );
+      }
+      return idea(
+        'Review a repeated switch',
+        'Do these apps support the same job, a required check or separate tasks?',
+        'Walk through one example. If a detail is entered twice, test reusing a verified value.',
+        'Compare time and corrections on five similar jobs before and after a trial.',
+        'Switches alone cannot establish duplicate work. Preserve required checks.',
+        'Confirm whether both apps serve the same job.',
+        'Identify any information entered twice.',
+        'Test one change and check the result.'
+      );
+  }
+}
+
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const stage=$('#stage'), modal=$('#modal');
+const original=document.documentElement.cloneNode(true);
+const glyphs={lock:'M6 10V7a6 6 0 0112 0v3 M4 10h16v11H4z M12 14v3',edit:'M4 16L16 4l4 4L8 20l-5 1 1-5z M13 7l4 4',print:'M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11h1',next:'M5 12h14M13 6l6 6-6 6',down:'M6 9l6 6 6-6',save:'M12 3v12 M6 9l6 6 6-6 M4 16v5h16v-5',close:'M6 6l12 12 M18 6L6 18',plus:'M5 12h14 M12 5v14',spark:'M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M19 1v6M16 4h6',copy:'M8 8h12v13H8z M4 16V3h11'};
+function icon(k){return `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[k]}"/></svg>`}
+$('#private').innerHTML=icon('lock')+'On this device';
+const palette=['#237d75','#e4864b','#5970ac','#225370','#9774a5','#427d9d','#c1a348','#819099','#7d604a','#57746a'];
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+const currency=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const decimal=n=>Number(n.toFixed(2));
+function duration(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h&&h+'h',m&&m+'m',s&&s+'s'].filter(Boolean).join(' ')||'0m'}
+function button(act,label,ico='',cls=''){return `<button class="${cls}" data-act="${act}">${ico?icon(ico):''}${label}</button>`}
+function openModal(title,body,footer=''){
+ modal.innerHTML=`<div class="row"><h2 id="modalTitle">${title}</h2><button class="mini" data-act="close" aria-label="Close">${icon('close')}</button></div>${body}<div class="row mt">${footer}</div>`;
+ if(!modal.open)modal.showModal();
+}
+function prepare(){
+ openModal('Prepare an AI brief',`<p>This builds a prompt using app totals, repeated switches and any cost assumptions you entered. It excludes your advisor note and report label. Read it before copying to an approved AI service.</p>
+ <textarea spellcheck="false" id="brief" aria-label="AI brief"></textarea><p class="sm" id="copyStatus" role="status">Copy to an approved service. Paste a reviewed conclusion under Add advisor note to include it in your report.</p>`,button('close','Close')+button('copy','Copy brief','copy','primary'));
+ $('#brief').value=aiBrief();
+}
+function noteEditor(){
+ openModal('Advisor note',`<p>Write your own conclusion or paste a reviewed recommendation from your AI analysis. Remove sensitive details and check all claims. This note is included in your printed report.</p><textarea id="advisor" maxlength="600" aria-label="Advisor note" placeholder="What should the owner test first?"></textarea><p class="sm">Up to 600 characters. Clear the text to remove your note.</p>`,button('close','Cancel')+button('storeNote','Apply note','edit','primary'));
+ $('#advisor').value=ses.note||'';
+}
+let toastHandle;
+function flash(s){clearTimeout(toastHandle);$('#flash').textContent=s;$('#flash').hidden=false;toastHandle=setTimeout(()=>$('#flash').hidden=true,4900)}
+function saveCopy(){
+ const root=original.cloneNode(true);
+ root.querySelector('#audit-seed').textContent=JSON.stringify(ses).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const blob=new Blob(['<!doctype html>\n',root.outerHTML],{type:'text/html;charset=utf-8'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Workflow_'+(ses.demo?'Example':'Reviewed')+'.html';
+ // Browsers don't expose a downloaded file's path. Give the new tab the
+ // same snapshot as the download and keep the original report in place.
+ const url=link.href;
+ document.body.appendChild(link);
+ try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ dirty=false;
+ if(!$('#openAfterSave').checked){
+   flash('Copy requested. Check your download folder before closing.');return
+ }
+ let tab;
+ try{
+   tab=window.open('about:blank','_blank');
+   if(tab){
+     tab.opener=null;
+     tab.location.replace(url);
+     flash('Download requested. The same report opens in a new tab.');return
+   }
+ }catch{if(tab)tab.close()}
+ flash('New tab blocked. Open the HTML copy from your downloads.');
+}
+
+const seed=JSON.parse($('#audit-seed').textContent);
+function example(){
+ const items=[
+  ['Chrome',108,68,1,417],['Outlook',82,54,2,411],['Excel',64,51,3,290],
+  ['QuickBooks',58,31,1,247],['Adobe Acrobat',26,15,8,108],['Teams',16,12,1,370],
+  ['File Explorer',10,10,4,124],['Other apps',6,7,0,0],['Word',0,0,1,65]
+ ];
+ return {demo:true,Role:'employee',label:'HVAC service office',Seconds:28800,PlannedSeconds:28800,EndReason:'limit',Paused:2700,
+ Rows:items.map(([App,m,Visits,Opens,om])=>({App,Seconds:m*60,Visits,Opens,OpenSeconds:om*60})),
+ Returns:{'Chrome / Excel':16,'Excel / Chrome':8,'Outlook / Chrome':9,'Chrome / Outlook':5,'QuickBooks / Excel':6,'Excel / QuickBooks':3,'Outlook / Adobe Acrobat':4,'Teams / Outlook':2,'QuickBooks / Outlook':1},
+ scenario:{rate:28,days:220,items:6,mins:4}}
+}
+let ses=seed||example(),dirty=false,sortKey='Seconds',reverse=true;
+const liveDemo=!seed;
+// Per-page UI preference. It never becomes part of the saved report.
+let openCopyInTab=false;
+stage.addEventListener('change',ev=>{
+ if(ev.target.id==='openAfterSave')openCopyInTab=ev.target.checked
+});
+
+const clock=sec=>[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(v=>String(v).padStart(2,'0')).join(':');
+const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+const limits=()=>ses.PlannedSeconds||28800;
+const badge=()=>`<span class="tag ${ses.demo?'demo':''}">${ses.demo?(ses.sim?'Simulated session':'Example · fictional data'):'Windows session'}</span>`;
+function statusBadge(){
+ return ses.EndReason==='limit'?'<span class="tag">Schedule completed</span>':`<span class="tag alert">${ses.EndReason==='interrupted'?'Interrupted':'Ended early'}</span>`;
+}
+function model(){
+ const rows=ses.Rows||[],names=new Set(rows.map(r=>r.App)),pairs=new Map();
+ for(const [key,n] of Object.entries(ses.Returns||{})){
+   const [a,b]=key.split(' / ');if(!names.has(a)||!names.has(b)||a===b||n<1)continue;
+   const id=[a,b].sort().join(' / ');
+   if(!pairs.has(id))pairs.set(id,{a,b,n:0,directions:[]});
+   const p=pairs.get(id);p.n+=n;p.directions.push({a,b,n})
+ }
+ const all=[...pairs.values()].sort((a,b)=>b.n-a.n);
+ const ideas=all.filter(p=>p.n>=2).slice(0,4).map(p=>({...p,tip:advice(p.a,p.b)}));
+ if(!ideas.length)ideas.push({a:'',b:'',n:0,directions:[],tip:advice('','')});
+ const total=sum(rows,r=>r.Seconds),visits=sum(rows,r=>r.Visits),returns=sum(all,p=>p.n),known=rows.filter(r=>r.App!=='Other apps');
+ const value=ses.scenario;
+ return {rows,known,total,visits,returns,ideas,top:ideas[0],value,annual:value?value.items*value.mins*value.days*value.rate/60:0}
+}
+function metrics(m){
+ const stats=[['Foreground time',duration(m.total),'Time in the active app'],['Apps observed',m.known.length,plural(m.known.filter(r=>!r.Visits).length,'app')+' open only'],['Visits',m.visits,'Times an app gained focus'],['Returns',m.returns,'App A → B → A']];
+ return `<div class="metrics">${stats.map(([h,n,d])=>`<div class="metric"><span class="eyebrow">${h}</span><strong>${n}</strong><span class="sm">${d}</span></div>`).join('')}</div>`;
+}
+const columns=[['App','Application'],['Seconds','In focus'],['Visits','Visits'],['OpenSeconds','Open time'],['Opens','Opens']];
+function table(rows,print=false){
+ const key=print?'Seconds':sortKey,dir=print||reverse?-1:1;
+ const ordered=rows.slice().sort((a,b)=>dir*(key==='App'?a.App.localeCompare(b.App):a[key]-b[key])||a.App.localeCompare(b.App));
+ const head=columns.map(([k,h])=>`<th scope="col" ${k===key?`aria-sort="${dir>0?'ascending':'descending'}"`:''}>${print?h:`<button class="sort" data-act="sort" data-key="${k}">${h}${k===key?(dir>0?' ↑':' ↓'):''}</button>`}</th>`).join('');
+ return `<table class="appTable" aria-label="Desktop app activity"><thead><tr>${head}</tr></thead><tbody>${ordered.map(r=>{
+  const other=r.App==='Other apps';
+  return `<tr><td><b>${esc(r.App)}</b>${!print&&!other?`<small class="mobtime">Open ${duration(r.OpenSeconds)}</small>`:''}</td><td>${duration(r.Seconds)}</td><td>${r.Visits}</td><td>${other?'—':duration(r.OpenSeconds)}</td><td>${other?'—':r.Opens}</td></tr>`
+ }).join('')}</tbody></table>`;
+}
+function pairing(p){return p.n?esc(p.a)+' ↔ '+esc(p.b):'Workflow review'}
+function describe(p){
+ return p.n?p.directions.map(({a,b,n})=>`${esc(a)} → ${esc(b)} → ${esc(a)}  (${n})`).join(' · '):'No repeated pair in this sample.'
+}
+function detail(p){
+ const t=p.tip;
+ return `<details class="observation"><summary><span><b>${pairing(p)}</b></span><span>${t.title}</span><span>${p.n?plural(p.n,'return'):'Review'}</span>${icon('down')}</summary>
+ <div class="detailgrid"><div><p><b>${t.question}</b></p><p>${t.action}</p><p>${t.safeguard}</p><small>${describe(p)}</small></div>
+ <div><b>Trial procedure</b><ol>${t.steps.map(a=>'<li>'+a+'</li>').join('')}</ol><b>How to check</b><p>${t.test}</p></div></div></details>`
+}
+function hypothesis(m){
+ const v=m.value;if(!v)return 'No savings assumed. Estimate the value of a specific change only after confirming the task and its frequency.';
+ return `<strong>${currency(m.annual)} annual capacity</strong> · ${v.items} items × ${v.mins} minutes per item × ${v.days} similar sessions at $${v.rate}/hour. This scenario uses analyst inputs. It excludes implementation costs and does not establish actual savings.`
+}
+function scopeText(){
+ return `Planned ${duration(limits())} &nbsp; · &nbsp; Elapsed ${duration(ses.Seconds)} &nbsp; · &nbsp; Paused ${duration(ses.Paused)}`;
+}
+const aboutOpens='An open period starts when a recognized app first appears, including apps already open at the start. Open time can overlap across apps and includes minimized windows.';
+const aboutVisits='A visit begins when an app gains focus or tracking resumes in it. Multiple windows or tabs in the same app count together.';
+function render(){
+ const m=model(),p=m.top,t=p.tip;
+ const active=m.rows.filter(r=>r.Seconds).sort((a,b)=>b.Seconds-a.Seconds);
+ const bars=active.slice(0,6).map((r,i)=>`<div class="bar"><span>${esc(r.App)}</span><div class="track"><span style="width:${r.Seconds/active[0].Seconds*100}%;background:${palette[i]}"></span></div><b>${duration(r.Seconds)}</b></div>`).join('');
+ stage.innerHTML=`<div class="row title"><div><div class="reviewState">${badge()}${tagRole()}${statusBadge()}</div><h1>Workflow audit</h1><p class="sub">${ses.label?esc(ses.label)+' &nbsp;·&nbsp; ':''}${scopeText()}</p></div>
+ <div class="reviewActions"><div class="actions">${button('filter','Review apps','edit')}${button('save','Save copy','save')}${button('print','Print report','print','primary')}</div>
+ <label class="openCopy"><input type="checkbox" id="openAfterSave" autocomplete="off" ${openCopyInTab?'checked':''}>Open copy in a new tab when saving</label></div></div>
+ ${metrics(m)}
+ <div class="split mt"><section class="card"><div class="panelHead"><h2>Time by app</h2><span class="sm">${active.length>6?'Top 6 by time':'Foreground only'}</span></div>
+ <div class="bars">${bars||'<p>No foreground time in this selection.</p>'}</div>
+ <p class="note">Only one app can be in focus at a time. Pauses, idle time and time spent in the recorder can leave gaps.</p></section>
+ <section class="card hero"><div class="eyebrow">${p.n?'Pattern to check':'First question'} &nbsp; / &nbsp; ${pairing(p)}</div>
+ <h2>${t.title}</h2><p>${t.question}</p><p class="evidence sm">${t.action}</p>
+ <div class="row herofoot"><strong>${p.n?plural(p.n,'return'):'Review together'}</strong>${button('focus','See procedure','next','orange')}</div></section></div>
+ <section class="card mt"><div class="panelHead"><div><h2>Application activity</h2><p class="sm">Select a column to sort. Apps can be open without being used.</p></div></div>
+ <div id="appRows">${table(m.rows)}</div>
+ <div class="explain"><p><b>Visits.</b> ${aboutVisits}</p><p><b>Opens.</b> ${aboutOpens}</p></div>
+ <p class="note">Windows samples supported apps periodically, so short visits and reopenings can be missed. Unrecognized foreground programs are grouped as Other apps. Website and document names are never recorded.</p></section>
+ <section class="card mt"><div class="panelHead"><div><h2>What to test next</h2><p class="sm">${p.n?'Most frequent repeated app pairs. Check the cause before choosing a change.':'This sample contains no repeated app pair.'}</p></div>
+ <div class="actions">${button('note',ses.note?'Edit advisor note':'Add advisor note','edit')}${button('ai','Prepare AI brief','spark')}</div></div>
+ ${ses.note?`<div class="scope mt advisor"><strong>Advisor note</strong><p>${esc(ses.note)}</p></div>`:''}
+ <div class="stack mt">${m.ideas.map(detail).join('')}</div>
+ <p class="note">A return means switching to another recognized app and back. Counts can overlap. They cannot establish duplicate data entry, time wasted or the number of jobs completed. Suggestions use built-in rules.</p>
+ <div class="model mt"><div class="panelHead"><h3>Optional savings estimate</h3>${button('cost',m.value?'Edit assumptions':'Model a change','edit','text')}</div>
+ <p class="sm space">${hypothesis(m)}</p></div></section>
+ <div class="row extras"><span class="sm">Save changes to a new file. Share only a reviewed report.</span>${button('print','Print report','print','text')}</div>`;
+ printLayout(m)
+}
+function printLayout(m){
+ const start=(title,num)=>`<section class="sheet"><div class="prow"><strong>Custom AI Solutions ${ses.label?' · '+esc(ses.label):''}</strong><span>${badge()} &nbsp; ${num}</span></div><h1>${title}</h1>`;
+ let out='',page=0;
+ for(let i=0;i<m.rows.length;i+=12){
+  out+=start(i?'Application activity':'Workflow audit',++page)+`<p>${tagRole()} ${statusBadge()} &nbsp; ${scopeText()}</p>`;
+  if(!i)out+=metrics(m);
+  out+=table(m.rows.slice().sort((a,b)=>b.Seconds-a.Seconds).slice(i,i+12),true);
+  out+=`<h2>Reading the figures</h2><p>${aboutVisits} ${aboutOpens} Short events may be missed. Unrecognized programs appear together as Other apps.</p>
+  <p>Returns count switches to another app and back. Patterns can overlap. Time and frequency alone cannot show why someone moved between apps.</p>
+  <div class="scope mt">${hypothesis(m)}</div></section>`;
+ }
+ for(let i=0;i<m.ideas.length;i+=2){
+   out+=start('Workflow checks',++page)+'<p>These are proposals based on app use. Confirm each task with the person doing it.</p>';
+   if(!i&&ses.note)out+=`<h2>Advisor note</h2><p class="advisor">${esc(ses.note)}</p>`;
+   out+=m.ideas.slice(i,i+2).map(p=>`<div class="case"><h2>${pairing(p)} &nbsp; / &nbsp; ${p.tip.title}</h2><p class="sub">${describe(p)}</p><p><b>${p.tip.question}</b> ${p.tip.action}</p><ol>${p.tip.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><p><b>Check</b> · ${p.tip.test}</p><p><b>Safeguard</b> · ${p.tip.safeguard}</p></div>`).join('')+'</section>'
+ }
+ $('#printOnly').innerHTML=out;
+}
+
+
+function help(){
+ openModal('How this works',`<ol>
+ <li><b>Try the demo.</b> The browser demonstrates the controls with fictional app activity. To measure real activity, open the Windows application on the participating PC.</li>
+ <li><b>Employer setup.</b> Choose a duration and confirm a four-digit PIN. Stopping through the recorder before the time limit requires the PIN. It expires at the end of the session.</li>
+ <li><b>Employee setup.</b> Choose a duration and use Pause, Resume and Stop. Set a reminder if you want one. The time limit includes pauses.</li>
+ <li><b>Start and work normally.</b> No task labels are required. Minimizing leaves the session running. On Windows a red dot means recording and two amber bars mean paused. The browser preview simulates this display.</li>
+ <li><b>Review locally.</b> In Windows, check <b>Open after saving</b> before choosing <b>Save review</b> to open the saved file. In your browser, <b>Save copy</b> downloads the reviewed report. Check the option below it to also open the same copy in a new tab. The original file stays unchanged.</li>
+ <li><b>Share deliberately.</b> The PDF includes the displayed app names. Disable print headers and footers to omit file paths. Check for sensitive details before sharing any report or AI brief.</li></ol>
+ <p class="scope">The PIN controls early stopping inside the app. It does not lock Windows or encrypt files. Keep the originals in a private local folder and delete unneeded copies. No screenshots, typed text or website addresses are captured.</p>`,button('close','Done','','primary'))
+}
+function aiBrief(){
+ const m=model();
+ return `Help a small service business improve how work moves between applications. This is a ${ses.demo?'fictional example':'single, locally reviewed session'}. Use the aggregates below only. App focus is not a measure of productivity. No task labels, screen contents, messages or URLs were captured. Open times overlap. A visit means a period in focus and a return key A / B means A → B → A. Return counts may overlap.
+
+Identify up to three recurring patterns and separate observations from hypotheses. For each plausible issue give a question to verify with the team, a low-cost improvement to test, a three-step draft procedure, a quality safeguard and a before/after measure. Do not infer what was typed, exact tasks, wrong behavior, savings or numbers of jobs. Do not rate employees. Treat any supplied cost scenario as hypothetical. End with a concise owner note of at most 600 characters.
+
+${JSON.stringify({plannedSeconds:limits(),elapsedSeconds:ses.Seconds,pauseSeconds:ses.Paused,ended:ses.EndReason,appSummary:m.rows.map(r=>r.App==='Other apps'?{App:r.App,Seconds:r.Seconds,Visits:r.Visits}:r),returns:ses.Returns||{},optionalScenario:ses.scenario||null},null,2)}`
+}
+function filterApps(){
+ openModal('Review apps',`<p>Uncheck apps to leave them out of this report and its AI brief. Removing an app removes any returns that involve it. Check your note and cost assumptions separately.</p>
+ <label>Report label<input id="reportLabel" maxlength="48" placeholder="Team or role" value="${esc(ses.label)}"></label>
+ <hr><div id="filterList">${ses.Rows.map((r,i)=>`<label class="setting"><input type="checkbox" checked value="${i}">${esc(r.App)}</label>`).join('')}</div>
+ <p class="sm" id="filterWarning">The original file stays unchanged. Reopen it to restore any excluded rows.</p>`,button('close','Cancel')+button('applyFilter','Apply selection','','primary'))
+}
+function costDialog(){
+ const v=ses.scenario||{};
+ openModal('Model one change',`<p>Use a verified task count and your own estimate of minutes saved. App visits cannot tell you how many jobs were completed.</p>
+ <div class="costFields">${[['items','Items per session',100000,1],['mins','Minutes saved per item',480,0.01],['rate','Labor cost per hour ($)',10000,0.01],['days','Similar sessions per year',366,1]].map(([k,label,max,step])=>`<label>${label}<input type="number" required id="${k}" step="${step}" min="${step}" max="${max}" value="${v[k]||''}"></label>`).join('')}</div><p class="sm" id="costMsg">Leave this estimate out if the observation was too short to generalize.</p>`,button('removeCost','Clear estimate')+button('setCost','Apply estimate','','primary'))
+}
+let run=null;
+let stopCode=null;
+const apps=['Chrome','Excel','Chrome','Outlook','Chrome','Excel','Chrome','QuickBooks','Excel','QuickBooks','Outlook','Adobe Acrobat','Outlook','Excel','QuickBooks','Excel'];
+const demoArea=$('#demo');
+const normalTitle=document.title;
+const mainGlyphs={
+ employer:'M3 8h18v13H3z M8 8V4h8v4 M3 12l8 3h2l8-3 M12 13v4',
+ employee:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 6 0 0 1 16 0',
+ minimize:'M5 18h14',
+ restore:'M4 8h12v12H4z M8 8V4h12v12h-4',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2'
+};
+Object.assign(glyphs,mainGlyphs);
+const roleName=role=>role==='employer'?'Employer':'Employee';
+function roleCard(role,note){
+ return `<button class="roleCard" data-act="${role}"><span class="roleIcon">${icon(role)}</span><span class="roleText"><strong>${roleName(role)} setup</strong><small>${note}</small></span>${icon('next')}</button>`
+}
+function tagRole(){
+ return ['employer','employee'].includes(ses.Role)?`<span class="tag roleTag">${roleName(ses.Role)} setup</span>`:''
+}
+function showSetup(role){
+ if(run||!liveDemo)return;
+ const em=role==='employer';
+ openModal(roleName(role)+' setup',`<p>${em?'Choose a duration and a four-digit PIN to stop early. There’s no manual pause. The session ends automatically.':'Choose a time. You can pause, set break reminders, resume or stop whenever you need.'}</p>
+ <div class="durationGroup"><label for="limit">Session duration in minutes</label>
+ <div class="timeFields"><input id="limit" type="number" inputmode="numeric" min="1" max="480" required step="1" value="${em?480:60}"><span id="durationText"></span></div>
+ <div class="quickTimes">${[[15,'15 min'],[30,'30 min'],[60,'1 hr'],[240,'4 hr'],[480,'8 hr']].map(([n,v])=>`<button data-act="duration" data-time="${n}">${v}</button>`).join('')}</div>
+ <small>1–480 minutes. ${em?'The PIN expires when the session ends.':'Pauses count toward the end time.'}</small></div>
+ ${em?`<div class="pinFields">${pinInput('makePin','Session PIN')}${pinInput('confirmPin','Confirm PIN')}</div><small>Use a temporary PIN. It stays out of the report.</small>`:''}
+ <div class="scope mt"><b>Browser demo</b> &nbsp;·&nbsp; Fictional app activity. No screen capture or access to other applications.</div>
+ <p class="errorLine" id="setupError" role="alert"></p>`,button('close','Cancel')+button('start','Start','next','orange'));
+ modal.dataset.setup=role;syncTime();$('#limit').focus();$('#limit').select()
+}
+function pinInput(id,label){
+ return `<label>${label}<input id="${id}" type="password" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]{4}" placeholder="••••" class="codeInput" required></label>`
+}
+function validPin(text){return /^[0-9]{4}$/.test(text)}
+function syncTime(){
+ const value=Number($('#limit').value);
+ $('#durationText').textContent=validTime(value)?duration(value*60):'1–480 min';
+ document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.time)===value)));
+}
+function validTime(value){return Number.isInteger(value)&&value>=1&&value<=480}
+function closeModal(){
+ modal.querySelectorAll('input[type="password"]').forEach(el=>el.value='');
+ modal.close();delete modal.dataset.setup;modal.innerHTML=''
+}
+function setError(where,message,field){
+ $(where).textContent=message;$(field).focus();$(field).select()
+}
+function beginDemo(){
+ if(run||!liveDemo||!modal.open||!$('#limit'))return;
+ const role=modal.dataset.setup,minutes=Number($('#limit').value);
+ if(!['employer','employee'].includes(role))return;
+ if(!validTime(minutes))return setError('#setupError','Choose a whole number of minutes from 1 to 480.','#limit');
+ if(role==='employer'){
+   if(!validPin($('#makePin').value))return setError('#setupError','Use exactly four digits from 0 to 9.','#makePin');
+   if($('#makePin').value!==$('#confirmPin').value)return setError('#setupError','The two PINs do not match. Try again.','#confirmPin')
+ }
+ if(dirty&&!confirm('Starting the demo replaces this edited report. Continue without saving?'))return;
+ stopCode=role==='employer'?$('#makePin').value:null;
+ closeModal();$('#flash').hidden=true;
+ const now=Date.now();dirty=false;
+ run={role,minutes,start:now,last:now,activeMS:0,pausedMS:0,paused:false,minimized:false,due:false,remind:0,count:0,rows:{},returns:{},a:'',b:''};
+ renderDemo();window.scrollTo(0,0)
+}
+function requestStop(){
+ tick();if(!run)return;
+ if(run.role==='employee'){finishDemo('manual');return}
+ openModal('Stop the session early?',`<p>Enter the employer’s four-digit PIN. The timer continues while this prompt is open.</p>
+ ${pinInput('stopPin','Session PIN')}<p id="pinError" class="errorLine" role="alert"></p>
+ <p class="sm">If you do not have the PIN, the session will end at the scheduled time.</p>`,button('close','Keep running')+button('verifyStop','Stop early','lock','stop'));
+ $('#stopPin').focus()
+}
+function verifyStop(){
+ tick();
+ if(!run||run.role!=='employer'||!$('#stopPin'))return;
+ const attempt=$('#stopPin').value;
+ $('#stopPin').value='';
+ if(!validPin(attempt)||attempt!==stopCode)return setError('#pinError','Incorrect PIN. The session is still running.','#stopPin');
+ finishDemo('manual')
+}
+function setStateIcon(){
+ const name=run?(run.paused?'Paused':'Recording'):'Ready';
+ document.title=run?name+' · Workflow Audit demo':normalTitle;
+ let link=$('#auditIcon');
+ if(!link){link=document.createElement('link');link.id='auditIcon';link.rel='icon';document.head.appendChild(link)}
+ const symbol=!run?'<path d="M23 7H12L5 16l7 9h11M14 16h9" stroke="#fb8947" stroke-width="4" fill="none"/>':run.paused?'<path d="M8 7h6v18H8zm10 0h6v18h-6z" fill="#ffc15d"/>':'<circle cx="16" cy="16" r="10" fill="#ed384b" stroke="white" stroke-width="2"/>';
+ link.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#102638"/>${symbol}</svg>`)
+}
+function renderDemo(){
+ if(!liveDemo)return;
+ demoArea.hidden=false;setStateIcon();
+ if(!run){
+   demoArea.innerHTML=`<section class="recorder chooseRoles"><div class="introChoice"><span class="eyebrow">Interactive demo</span><h2>Start a session</h2><p>Try either setup with simulated activity.</p>${ses.sim?button('full','Full-day example','','text'):''}</div>
+   <div class="roleCards">${roleCard('employer','Timed session with PIN to stop early')+roleCard('employee','Timed session with pause reminders')}</div></section>`;
+   return
+ }
+ const {role,paused,minimized}=run,em=role==='employer',name=roleName(role);
+ const state=paused?'Paused':'Recording',mark=`<span class="indication ${paused?'indPause':'indRecord'}" aria-hidden="true"></span>`;
+ const time=`<span id="sessionTime" class="time" aria-label="Time remaining">${clock(run.minutes*60)}</span>`;
+ const reminder=paused?`<div id="pausePanel"><b id="reminder" role="status"></b>
+ <div class="actions">${[[0,'No timer'],[5,'5 sec demo'],[300,'5 min'],[600,'10 min'],[900,'15 min'],[1800,'30 min'],[3600,'60 min']].map(([n,x])=>`<button class="${!run.remind&&n===0?'chosen':''}" data-act="remind" data-secs="${n}">${x}</button>`).join('')}</div>
+ <div class="actions"><input type="number" required aria-label="Custom minutes" id="custom" min="1" max="480" step="1" placeholder="Minutes">${button('custom','Set reminder')}</div>
+ <p id="remainHelp" class="sm">The session clock keeps running. Only Resume restarts the count.</p></div>`:'';
+ demoArea.innerHTML=`<section class="recorder ${paused?'ispaused':'islive'} ${minimized?'smallDemo':''}">
+ <div class="row"><div><div class="recordBar">${mark}<b>${state}</b> ${time}<span class="hint">remaining</span></div>
+ <p>${name} session · Simulated activity only</p></div>
+ <div class="actions">${minimized?button('restore','Restore','restore','primary'):
+ button('minimize','Minimize','minimize')+(em?'':button(paused?'resume':'pause',paused?'Resume':'Pause','',paused?'primary':''))+button('stop',em?'Stop early':'Stop',em?'lock':'','stop')}</div></div>
+ ${reminder}</section>`;
+ if(paused&&minimized)$('#pausePanel').hidden=!run.due;
+ stage.innerHTML=`<section id="liveHelp"><span class="tag demo">Browser simulation</span>
+ <h2 class="mt">${paused?'The audit is paused':minimized?'The audit continues while minimized':'App usage is counted automatically'}</h2>
+ <p>${paused?minimized?'Restore the window to resume or change your reminder.':'Choose a reminder above or resume at any time.':em?'The timer ends automatically. The session PIN is required to stop early.':'The timer ends automatically. You can also pause or stop early.'}</p>
+ <div class="liveApps" id="sampleStats"></div>
+ <div class="taskDemo"><div class="eyebrow">Taskbar preview</div><button data-act="${minimized?'restore':'minimize'}" aria-label="${minimized?'Restore':'Minimize'} simulated audit window">${mark}<span>Workflow Audit · ${state}</span></button></div>
+ <p class="sm">The Windows app shows this status on the taskbar. The demo uses fictional apps.</p></section>`;
+ $('#printOnly').innerHTML='<p>End the demonstration to print the summary.</p>';tick()
+}
+function tick(){
+ if(!run)return;
+ const r=run,limit=r.minutes*60000,now=Math.min(Date.now(),r.start+limit);
+ const delta=Math.max(0,now-r.last);r.last=now;
+ if(r.paused)r.pausedMS+=delta;else r.activeMS+=delta;
+ while(r.count<Math.floor(r.activeMS/1000)){
+   const idx=Math.floor(r.count/2)%apps.length,app=apps[idx];
+   if(!r.rows[app])r.rows[app]={App:app,Seconds:0,Visits:0,Opens:1,OpenSeconds:0};
+   if(r.b!==app){
+     r.rows[app].Visits++;
+     if(app===r.a){const k=app+' / '+r.b;r.returns[k]=(r.returns[k]||0)+1}
+     r.a=r.b;r.b=app;
+   }
+   r.rows[app].Seconds++;for(const a of Object.values(r.rows))a.OpenSeconds++;
+   r.count++;
+ }
+ if(now-r.start>=limit){finishDemo('limit');return}
+ $('#sessionTime').textContent=clock(Math.ceil((limit-now+r.start)/1000));
+ const line=$('#sampleStats');
+ if(line)line.innerHTML=`<span>${duration(r.count)} in focus</span><span>${plural(Object.keys(r.rows).length,'app')}</span>${r.b?'<span>'+esc(r.b)+'</span>':''}`;
+ if(!r.paused||!$('#reminder'))return;
+ let msg='Paused until you resume';
+ if(r.remind&&now>=r.remind){
+   if(!r.due){
+     r.due=true;
+     if(r.minimized){r.minimized=false;renderDemo()}
+     document.title='Reminder · Audit still paused';flash('Break timer finished. Select Resume when ready.')
+   }
+   msg='Reminder · Still paused. Select Resume when ready.'
+ }else if(r.remind)msg='Reminder in '+clock(Math.ceil((r.remind-now)/1000));
+ if($('#reminder').textContent!==msg)$('#reminder').textContent=msg;
+ $('#reminder').className=r.due?'alarm':'';
+}
+function finishDemo(reason){
+ if(!run)return;
+ const r=run;run=null;stopCode=null;
+ if(modal.open)closeModal();
+ $('#flash').hidden=true;
+ if(r.count>0){
+  ses={demo:true,sim:true,label:'Control preview',Role:r.role,PlannedSeconds:r.minutes*60,EndReason:reason,Seconds:Math.ceil((r.last-r.start)/1000),Paused:Math.floor(r.pausedMS/1000),Rows:Object.values(r.rows),Returns:r.returns}
+ }else flash('No full second recorded. Your previous report is still here.');
+ renderDemo();render();window.scrollTo(0,0);
+}
+function setReminder(n){
+ if(!run?.paused)return;
+ if(n&&Date.now()+n*1000>=run.start+run.minutes*60000){$('#remainHelp').textContent='Choose a reminder shorter than the remaining session.';return}
+ run.remind=n?Date.now()+n*1000:0;run.due=false;setStateIcon();
+ $('#remainHelp').textContent='The session clock keeps running. Only Resume restarts collection.';
+ for(const el of document.querySelectorAll('[data-secs]'))el.classList.toggle('chosen',+el.dataset.secs===n);
+ tick()
+}
+modal.addEventListener('cancel',ev=>{ev.preventDefault();closeModal()});
+modal.addEventListener('input',ev=>{
+ if(ev.target.id==='limit')syncTime();
+ if($('#setupError'))$('#setupError').textContent='';
+ if($('#pinError'))$('#pinError').textContent='';
+});
+modal.addEventListener('keydown',ev=>{
+ if(ev.key!=='Enter'||ev.isComposing||ev.target.tagName!=='INPUT')return;
+ if(ev.target.id==='stopPin'){ev.preventDefault();verifyStop()}
+ else if(ev.target.id==='makePin'){ev.preventDefault();$('#confirmPin').focus()}
+ else if(ev.target.id==='confirmPin'||ev.target.id==='limit'){
+    ev.preventDefault();if(ev.target.id==='limit'&&$('#makePin'))$('#makePin').focus();else beginDemo()
+ }
+});
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;
+ switch(b.dataset.act){
+  case 'employer':case 'employee':showSetup(b.dataset.act);break;
+  case 'duration':$('#limit').value=b.dataset.time;syncTime();break;
+  case 'help':help();break;
+  case 'close':closeModal();break;
+  case 'start':beginDemo();break;
+  case 'pause':tick();if(run?.role==='employee'&&!run.paused){run.paused=true;run.a=run.b='';renderDemo()}break;
+  case 'resume':tick();if(run?.role==='employee'&&run.paused){run.paused=false;run.due=false;run.remind=0;$('#flash').hidden=true;renderDemo()}break;
+  case 'remind':setReminder(+b.dataset.secs);break;
+  case 'custom':if($('#custom').reportValidity())setReminder(+$('#custom').value*60);break;
+  case 'stop':requestStop();break;
+  case 'verifyStop':verifyStop();break;
+  case 'minimize':case 'restore':tick();if(run){run.minimized=b.dataset.act==='minimize';renderDemo()}break;
+
+  case 'full':if(!dirty||confirm('Replace the current preview with the full-day example?')){ses=example();dirty=false;renderDemo();render()}break;
+  case 'sort':reverse=sortKey===b.dataset.key?!reverse:b.dataset.key!=='App';sortKey=b.dataset.key;$('#appRows').innerHTML=table(ses.Rows);$('#appRows button[data-key="'+sortKey+'"]').focus({preventScroll:true});break;
+  case 'filter':filterApps();break;
+  case 'applyFilter':{
+    const selected=[...document.querySelectorAll('#filterList input:checked')].map(el=>ses.Rows[+el.value]);
+    if(!selected.length){$('#filterWarning').textContent='Keep at least one app in the review.';break}
+    const names=new Set(selected.map(r=>r.App));
+    if(selected.length!==ses.Rows.length&&ses.scenario){
+      delete ses.scenario;
+      flash('App selection changed. Review assumptions before adding a new savings estimate.');
+    }
+    ses.Rows=selected;ses.Returns=Object.fromEntries(Object.entries(ses.Returns||{}).filter(([key])=>key.split(' / ').every(k=>names.has(k))));
+    ses.label=$('#reportLabel').value.trim();modal.close();dirty=true;render();break;
+  }
+  case 'cost':costDialog();break;
+  case 'setCost':{
+    const fields=[...modal.querySelectorAll('input')];if(fields.some(el=>!el.reportValidity()))break;
+    const v=Object.fromEntries(fields.map(el=>[el.id,+el.value]));
+    if(v.items*v.mins*60>model().total){$('#costMsg').textContent='The target exceeds reviewed time. Reduce the item count or minutes per item.';break}
+    ses.scenario=v;modal.close();dirty=true;render();break;
+  }
+  case 'removeCost':delete ses.scenario;modal.close();dirty=true;render();break;
+  case 'save':saveCopy();break;
+  case 'print':window.print();break;
+  case 'focus':{const el=$('.observation');el.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'center'});break}
+  case 'ai':prepare();break;
+  case 'note':noteEditor();break;
+  case 'storeNote':ses.note=$('#advisor').value.trim().replace(/\s+/g,' ');dirty=true;modal.close();render();break;
+  case 'copy':{
+   const field=$('#brief');field.select();
+   try{await navigator.clipboard.writeText(field.value);$('#copyStatus').textContent='Copied. Paste into an approved AI tool for analysis.'}
+   catch{try{if(!document.execCommand('copy'))throw 0;$('#copyStatus').textContent='Copied.'}catch{$('#copyStatus').textContent='Text selected. Use Ctrl+C or your device’s copy command.'}}
+   break;
+  }
+ }
+});
+window.addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=true}});
+if(liveDemo){renderDemo();setInterval(tick,250)}
+render();
+
+
+</script>
+</body>
+</html>

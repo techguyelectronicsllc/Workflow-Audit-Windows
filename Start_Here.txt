@@ -1,0 +1,123 @@
+﻿CUSTOM AI SOLUTIONS   /   WORKFLOW AUDIT   /   WINDOWS PILOT 0.3.1
+
+QUICK START
+
+1. Extract the ZIP to a private local folder on a Windows 10 or 11 x64 PC.
+   Open WorkflowAudit.exe. Setup is now inside the app. You can ignore any
+   AuditSettings.txt left over from an earlier version.
+
+2. Select Employer setup or Employee setup. Enter a duration of 1 to 480
+   whole minutes. Review what will be measured with the participant, confirm
+   the acknowledgement and select Start. The timer includes pauses.
+
+3. Use your work apps as usual. Minimize the audit window to move the controls
+   out of the way. A movable strip at the top shows the state and time left.
+   Drag it to move it, or click it to restore the controls.
+
+4. On Your workday summary, check Open after saving if you want to see
+   the report immediately. Select Save review and choose a new .html file
+   in a private local folder. Leave the box clear to save only.
+
+   When checked, the saved file opens in the default Windows app for HTML,
+   usually a web browser. Canceling or a failed save opens nothing. If
+   Windows cannot open the file, the app shows the path to the saved report.
+   You can open that file manually.
+
+   The box starts unchecked for each session. Closing without saving discards
+   the totals. Reports are never sent automatically. If no time was recorded
+   in another app, there is no report to save.
+
+This is an unsigned pilot. The Windows interface needs a live test on your PC.
+If security software blocks it, keep protections in place and have IT review
+the included source. To try the controls without running the program, open
+Workflow_Audit_Demo.html. It uses fictional activity and a simulated taskbar.
+HVAC_Example_Report.pdf shows an example full-day report.
+
+EMPLOYER SETUP
+
+The default duration is 480 minutes. Enter a new four-digit PIN twice at
+setup. A leading zero is fine. Use a temporary number unique to this session.
+There is no manual Pause button in this mode.
+
+Stop early and the normal window close button both ask for the PIN. Enter the
+PIN and select Confirm stop, or select Cancel to keep going. The session timer
+continues through the prompt. If you forget the PIN, the session ends on its
+own at the time limit. The PIN expires when the session ends and is omitted
+from reports and AI briefs.
+
+The PIN only controls early stopping inside the app. Windows shutdown,
+sign-out and process controls remain available. Ending the process can lose
+unsaved results. The PIN does not restrict who can view or save the review.
+
+EMPLOYEE SETUP
+
+The default duration is 60 minutes. Use Pause, Resume or Stop at any time.
+After selecting Pause, leave reminders Off, choose 5, 10, 15, 30 or 60 minutes,
+or type a whole number of minutes shorter than the remaining session.
+A reminder changes the display and requests a Windows alert sound. Select
+Resume to restart app counting. Resuming early cancels the reminder.
+
+WINDOWS STATUS
+
+Red dot       Recording work app activity
+Amber bars    Paused, including after a break reminder
+Green check   Finished
+
+Minimizing or restoring preserves the current state. Locking the PC, sleep,
+a long timing gap or loss of the visible indicator can pause collection in
+either mode. Bring the audit back into view and choose Resume. The clock
+keeps running. After three minutes without input, the app skips idle samples
+until activity returns. Short idle periods may still count. Schedule completed
+means the session reached its deadline. There can be gaps in observation.
+
+FIRST TEST ON YOUR OWN PC
+
+Try a two-minute Employer session. With harmless test data, move between
+Excel, your browser and Excel again, spending ten seconds in each. Minimize
+the recorder. Check the red dot and countdown strip. Restore the window,
+try a wrong PIN, then enter the correct PIN. Check Open after saving and
+save the early review. Verify that your default HTML app opens the file.
+Run a one-minute session to check automatic completion without entering a PIN.
+
+Next try a three-minute Employee session. Pause, enter a one-minute reminder
+and minimize. Check the amber bars. After the alert, choose Resume, return to
+a work app and select Stop. Check the review for the elapsed and paused time.
+
+READING YOUR REVIEW
+
+In focus      Estimated time in the foreground app.
+Visits        Stretches in focus, including a return after a pause.
+Open time     Recognized windows can be open without being in focus, even
+              when minimized. An app can overlap with other open apps.
+Opens         Observed periods of being open, including one for an app open
+              when sampling starts. Several windows still count as one app.
+Returns       Switches from one app to another and back. Counts can overlap.
+
+The recorder checks focus about once a second and open windows about every
+five seconds. Short visits and reopenings can be missed. Web services share
+their browser's name. Unrecognized foreground programs appear together as
+Other apps, with no opening or open-time estimates.
+
+Review apps lets you exclude rows from a new copy. Review the label, notes
+and any savings assumptions. In your browser, choose Save copy to download
+the edited HTML file. Check Open copy in a new tab when saving to preview
+the exact same content in a new tab. Keep the downloaded file for future
+use. If the browser blocks the tab, open the file from Downloads.
+
+Print report can create a PDF. Disable print headers and footers to omit local file paths.
+The original stays unchanged.
+
+The built-in suggestions use simple rules. Check the cause of repeated
+switches with the team before testing a change. Prepare AI brief creates
+optional text to review and copy to an approved service. No AI service is
+contacted automatically. App activity alone cannot measure productivity.
+
+DATA HANDLING
+
+Before starting, explain the purpose, duration, data, recipients and retention
+period. Use the audit with the participant's knowledge and agreement.
+The recorder keeps local totals in memory. It does not capture screenshots,
+window titles, URLs, typed work content, clipboard data, audio or employee
+names. There is no automatic startup, remote access or hidden mode. Saved
+HTML and PDF reports are unencrypted. Keep them private and delete copies
+when the review is complete.

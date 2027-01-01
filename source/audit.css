@@ -1,0 +1,90 @@
+
+.toptools button:last-child{border-color:#ffb080;color:#ffd6ba}
+.recorder{margin-top:22px;padding:18px 22px;background:white;border:1px solid #d0dae0;border-radius:14px}
+.recorder .row{flex-wrap:wrap}.recorder p{font-size:13px;color:var(--sub);margin-top:5px}
+.recordBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.recordBar b{font-size:19px;line-height:1.2}.recordBar .time{font:600 16px/1.2 Consolas,monospace;color:#374f64}
+.stop{border-color:#eccbc3;color:#ad351f;background:#fff6f3}.stop:hover{background:#fbe1db}
+#pausePanel{margin-top:13px;padding:16px;border-radius:10px;background:#f2f6f8}
+#pausePanel .actions{margin-top:12px;gap:7px}#pausePanel .actions button{min-height:34px;font-size:13px;padding:0 10px}
+#pausePanel .chosen{background:var(--teal);border-color:var(--teal);color:white}
+#pausePanel .alarm{font-size:17px;font-weight:700;color:#9e4317}
+#pausePanel input{max-width:95px;height:34px}.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.setting{font-size:15px;display:flex;gap:10px;align-items:center;font-weight:600}.setting input{width:18px;height:18px;margin:0;accent-color:var(--teal)}.setting+small{display:block;margin:5px 0 15px 28px}
+dialog{max-width:590px}
+#liveHelp{padding:35px 25px;max-width:750px;margin:38px auto;text-align:center;border:1px dashed #ced9e0;border-radius:12px}
+#liveHelp h2{margin-bottom:7px}.liveApps{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;justify-content:center}.liveApps span{font-size:13px;display:inline-block;padding:7px 11px;background:#e1e9ee;border-radius:6px}
+.hint{font-size:12px;color:#516677}.bar{grid-template-columns:120px 1fr 85px}.bar span{overflow-wrap:anywhere}
+.appTable{width:100%;border-collapse:collapse;margin-top:16px}.appTable th,.appTable td{text-align:right;border-bottom:1px solid #e2e9ed;padding:11px 13px;white-space:nowrap}
+.appTable td:first-child,.appTable th:first-child{text-align:left}.appTable th{font-weight:600;color:#41586c;font-size:13px;background:#f2f6f8}.appTable td{font-size:14px}.appTable td:nth-child(2){font-weight:650}
+.appTable .sort{padding:0;min-height:24px;font-size:13px;border:0;background:none;color:#224964}.appTable .sort:hover{text-decoration:underline}
+.appTable .dot{vertical-align:middle}.highlight{color:var(--teal)}.appTable tbody tr:hover{background:#f5fafb}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:13px 22px;margin-top:15px}.explain p{font-size:13px;color:var(--sub)}.explain b{color:var(--ink)}
+.observation summary{grid-template-columns:minmax(200px,1.2fr) 1fr auto 22px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.model{background:#eff5f7;padding:18px;border-radius:10px}.model strong{color:var(--teal)}
+#filterList{max-height:40vh;overflow-y:auto;padding:6px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.tag.alert{background:#ffecd9;color:#8f4210}.reviewState{display:flex;flex-wrap:wrap;gap:8px}.tag{align-items:center}
+@media(max-width:950px){.bar{grid-template-columns:97px 1fr 68px}.appTable td,.appTable th{padding:10px 7px}.observation summary{grid-template-columns:1fr 1fr auto 22px}}
+@media(max-width:760px){.explain{grid-template-columns:1fr}.observation summary{grid-template-columns:1fr auto 17px}.toptools{gap:8px}.toptools button{padding:0 10px}.recorder{padding:15px}.appTable th,.appTable td{padding:9px 4px}.appTable .sort{font-size:12px}.appTable td{font-size:13px}.metric strong{font-size:23px}.title{gap:13px}.topbar .wrap{flex-wrap:wrap;padding:11px 0}.bar{grid-template-columns:102px 1fr 77px}}
+@media(max-width:540px){.topbar .wrap{justify-content:space-between}.toptools button{padding:0 9px}.toptools{width:auto}.appTable{margin-top:9px}.appTable th:nth-child(4),.appTable td:nth-child(4){display:none}.appTable th:first-child,.appTable td:first-child{padding-left:0;white-space:normal;overflow-wrap:anywhere}.appTable .dot{display:none}.appTable td:first-child{width:31%}.appTable .sort,.appTable td{font-size:12px}.appTable td,.appTable th{padding:10px 3px}.appTable .sort{white-space:normal}.bar{font-size:13px}.metric strong{font-size:22px}.formgrid label:first-child{grid-column:auto}.formgrid{grid-template-columns:1fr}.toptools button{padding:0 8px}#filterList{grid-template-columns:1fr}.recorder .actions{gap:8px}}
+@media(max-width:365px){.metric strong{font-size:19px}.herofoot{gap:9px}.appTable .sort,.appTable td{font-size:11px}.bar{grid-template-columns:84px 1fr 68px}.bar b{font-size:12px}}
+@media print{.sheet .appTable td,.sheet .appTable th{display:table-cell!important;white-space:normal;font-size:9pt;padding:5pt 4pt;text-align:right}.sheet .appTable td:first-child,.sheet .appTable th:first-child{text-align:left}.sheet .appTable{margin-top:9pt}.sheet .metric strong{font-size:14pt}.sheet .metric{min-width:0}.sheet .case h2{font-size:12pt}.sheet .tag{font-size:7pt}.sheet .metrics{padding:8pt 0}.sheet .case{margin:9pt 0;padding:9pt}.sheet .case p,.sheet .case ol{font-size:9pt}.sheet .prow{font-size:9pt}.sheet .dot{display:none}}
+
+
+.costFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mobtime{display:none}.appTable th[aria-sort] .sort{color:#087867}.model .panelHead{display:flex}
+@media screen and (max-width:540px){.mobtime{display:block;font-size:10px}.costFields{grid-template-columns:1fr}.appTable td{font-size:12px}.toptools button{min-height:35px}.topbar .wrap{gap:9px}.herofoot strong{font-size:14px}}
+
+
+#pausePanel input:placeholder-shown{border-color:#c2cfd9}
+
+.toptools button:last-child{color:#fff;border-color:#4a6274}
+.chooseRoles{display:grid;grid-template-columns:minmax(200px,.48fr) 1.52fr;gap:18px;align-items:center;padding:20px 22px}
+.introChoice .eyebrow{color:var(--teal);font-size:10px}
+.introChoice h2{margin-top:3px}
+.introChoice p{margin:5px 0 0}
+.introChoice .text{min-height:28px;padding:0}
+.roleCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.roleCard{white-space:normal;display:flex;align-items:center;text-align:left;gap:14px;background:#f6f9fb;padding:18px 16px;border-radius:12px;justify-content:flex-start;border-color:#dae3e8;min-width:0}
+.roleCard .roleIcon{display:flex;align-items:center;justify-content:center;background:#ffead9;color:#9a410e;width:42px;height:42px;border-radius:11px;flex-shrink:0}
+.roleCard .roleIcon svg{width:24px;height:24px}
+.roleCard[data-act="employee"] .roleIcon{background:#def0eb;color:#087867}
+.roleCard:hover{background:#fff7ef;border-color:#de884e}
+.roleCard[data-act="employee"]:hover{background:#eef8f5;border-color:#68ae9e}
+.roleCard>svg{margin-left:auto;color:#41586c}
+.roleCard .roleText{display:grid;gap:3px;min-width:0;line-height:1.3}
+.roleCard .roleText strong{font-size:16px;letter-spacing:-.2px}.roleCard .roleText small{font-size:13px;font-weight:400}
+.durationGroup{display:grid;gap:8px;padding:17px 0 4px;border-top:1px solid var(--line);margin-top:17px}
+.timeFields,.quickTimes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.timeFields input{font-size:18px;font-weight:600;width:128px}.timeFields span{font-size:15px;color:var(--teal);font-weight:600}
+.quickTimes button{min-height:33px;font-size:13px;padding:0 13px}
+.quickTimes button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.pinFields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 7px}
+input.codeInput{font-size:21px;letter-spacing:6px;max-width:190px;font-family:Consolas,monospace;padding:9px 14px}input.codeInput:invalid{border-color:#c2cfd9}
+input.codeInput::placeholder{color:#abb7c1}
+.errorLine{color:#a12c19;font-weight:600}.errorLine:empty{display:none}
+.indication{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:#e02d3b;border:3px solid white;box-shadow:0 0 0 1px #cc2434}
+.indPause{border:0;background:transparent;border-radius:0;box-shadow:none;gap:4px}
+.indPause:before,.indPause:after{content:'';width:6px;height:20px;background:#ea9b28;border-radius:1px}
+.taskDemo{display:flex;justify-content:center;align-items:center;gap:20px;margin:24px auto 14px;background:#e1e9ee;max-width:480px;border-radius:10px;padding:11px 12px;flex-wrap:wrap}
+.taskDemo button{background:#142e43;color:white;gap:13px;padding:9px 20px;border-color:transparent}.taskDemo button:hover{background:#1c465e}
+.taskDemo .indication{box-shadow:none;width:18px;height:18px;border-width:2px}
+#demo .smallDemo{max-width:520px;margin-left:auto;padding:14px 18px}.tag.roleTag{background:#e8eef4;color:#44586c}
+.sheet .roleTag{font-size:7pt}
+#sessionTime{font-size:19px}
+@media(max-width:1050px){.chooseRoles{grid-template-columns:1fr;gap:12px}.roleCard{padding:13px}.introChoice .eyebrow{display:none}.introChoice p,.introChoice h2{display:inline-block;margin:0 9px 0 0}}
+@media(max-width:760px){.roleCard{gap:9px}.roleCard .roleText small{font-size:12px}.roleCard .roleText strong{font-size:15px}.roleCard .roleIcon{width:36px;height:36px}.roleCard .roleIcon svg{width:20px;height:20px}.chooseRoles{padding:15px}.quickTimes{gap:5px}.quickTimes button{font-size:12px;padding:0 9px}.taskDemo{gap:10px}.pinFields{gap:9px}}
+@media(max-width:620px){.roleCards{grid-template-columns:1fr;gap:8px}.roleCard{padding:12px}.roleCard>svg{width:16px}.introChoice h2{font-size:19px}.introChoice p{margin-top:3px}.roleCard .roleText{gap:2px}.recorder{margin-top:16px}#modal{padding:18px}.pinFields input{font-size:18px;letter-spacing:4px;padding:10px}.toptools{width:auto}.smallDemo .row{gap:10px}.recordBar b{font-size:16px}#sessionTime{font-size:16px}}
+
+
+@media(max-height:760px){
+ #modal[data-setup]{padding:15px 18px;scroll-padding-bottom:62px}
+ #modal[data-setup] .durationGroup{margin-top:10px;padding-top:10px}
+ #modal[data-setup] .pinFields{margin-top:10px}
+ #modal[data-setup] .scope{margin-top:10px;padding:8px 12px;font-size:13px}
+ #modal[data-setup]>.row:last-child{margin-top:8px;position:sticky;bottom:-15px;background:white;padding:9px 0 10px;margin-bottom:-9px;border-top:1px solid var(--line)}
+}
+
+.reviewActions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
+.openCopy{display:inline-flex;gap:8px;align-items:center;min-height:26px;color:var(--sub);font-size:13px;font-weight:500;cursor:pointer}
+.openCopy input{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:var(--teal);cursor:pointer}
+.openCopy:hover,.openCopy:has(input:checked){color:var(--teal)}
+@media(max-width:1100px){.reviewActions{align-items:flex-start}}
